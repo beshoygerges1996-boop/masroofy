@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>مصروفي | إدارة أموالك</title>
+    <!-- PWA Settings -->
+<meta name="theme-color" content="#0f172a">
+<meta name="description" content="مصروفي - تطبيق بسيط لإدارة دخلك ومصروفاتك">
+
+<link rel="manifest" href="manifest.json">
+
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+         <div class="sidebar-overlay" id="sidebarOverlay"></div>
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">م</div>
+                <span>مصروفي</span>
+            </div>
+
+            <nav class="navigation">
+
+                <p class="nav-title">القائمة الرئيسية</p>
+
+                <a href="#" class="nav-link active">
+                    <span>⌂</span>
+                    الرئيسية
+                </a>
+
+               <a href="#transactionsSection" class="nav-link">
+    <span>↔</span>
+    المعاملات
+</a>
+<a href="#reportSection" class="nav-link" id="reportsNav">
+    <span>▥</span>
+    التقارير
+</a>
+<a href="#budgetSection" class="nav-link" id="budgetNav">
+    <span>♧</span>
+    الميزانية
+</a>
+
+             
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="theme-toggle" id="themeToggle">
+                    <span id="themeIcon">☀</span>
+                    <span id="themeText">الوضع الفاتح</span>
+                </button>
+
+                <p>مصروفي © 2026</p>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <button class="mobile-menu-btn" id="mobileMenuToggle">
+    ☰
+</button>
+
+            <header class="topbar">
+
+                <div>
+                    <h1>الرئيسية</h1>
+                    <p>تابع أموالك وتحكم في مصروفاتك</p>
+                </div>
+
+                <div class="profile">
+                    <div class="profile-avatar">م</div>
+                    <div>
+                        <strong>حسابي</strong>
+                        <small>مستخدم جديد</small>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Welcome -->
+            <section class="welcome">
+                <div>
+                    <h2>أهلاً بيك 👋</h2>
+                    <p>خلينا نعرف فلوسك راحت فين الشهر ده؟</p>
+                </div>
+                <span class="welcome-icon">💰</span>
+            </section>
+
+    
+<!-- Statistics -->
+<section class="stats-grid">
+
+    <div class="stat-card balance-card">
+        <div class="stat-heading">
+            <span>رصيد الشهر</span>
+            <span class="stat-icon">◈</span>
+        </div>
+        <h2 id="balance">0.00 ج.م</h2>
+        <small>الدخل ناقص المصروفات</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-heading">
+            <span>إجمالي الدخل</span>
+            <span class="stat-icon income-icon">↗</span>
+        </div>
+        <h2 id="income">0.00 ج.م</h2>
+        <small>دخل الشهر الحالي</small>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-heading">
+            <span>إجمالي المصروفات</span>
+            <span class="stat-icon expense-icon">↘</span>
+        </div>
+        <h2 id="expense">0.00 ج.م</h2>
+        <small>مصروفات الشهر الحالي</small>
+    </div>
+
+    <div class="stat-card savings-card">
+        <div class="stat-heading">
+            <span>المدخرات</span>
+            <span class="stat-icon saving-icon">♧</span>
+        </div>
+
+        <h2 id="savings">0.00 ج.م</h2>
+
+        <button type="button" id="editSavingsBtn" class="savings-btn">
+            + تسجيل المدخرات
+        </button>
+    </div>
+
+</section>
+
+<!-- Monthly Summary -->
+<section class="monthly-section">
+
+    <div class="monthly-heading">
+        <div>
+            <h2>ملخص الشهر</h2>
+            <p>تابع دخلك ومصروفاتك خلال الشهر المحدد</p>
+        </div>
+
+        <input type="month" id="monthFilter" class="month-filter">
+    </div>
+
+    <div class="monthly-grid">
+
+        <div class="monthly-card">
+            <span>دخل الشهر</span>
+            <strong id="monthIncome">0.00 ج.م</strong>
+            <small>إجمالي الدخل</small>
+        </div>
+
+        <div class="monthly-card">
+            <span>مصروفات الشهر</span>
+            <strong id="monthExpense">0.00 ج.م</strong>
+            <small>إجمالي المصروفات</small>
+        </div>
+
+        <div class="monthly-card monthly-net">
+            <span>صافي الشهر</span>
+            <strong id="monthNet">0.00 ج.م</strong>
+            <small>الدخل ناقص المصروفات</small>
+        </div>
+
+    </div>
+
+</section>
+            <!-- Transactions -->
+         
+<!-- Expense Report -->
+<section class="expense-report">
+
+    <div class="report-heading">
+        <div>
+            <h2>تحليل المصروفات</h2>
+            <p>اعرف فلوسك بتروح فين خلال الشهر</p>
+        </div>
+    </div>
+
+    <div class="report-content">
+
+        <div class="chart-container">
+            <div class="expense-chart" id="expenseChart">
+                <div class="chart-center">
+                    <strong id="chartTotal">0 ج.م</strong>
+                    <span>إجمالي المصروفات</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="expense-legend" id="expenseLegend">
+
+            <div class="empty-report">
+                لا توجد مصروفات لعرضها
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Income vs Expenses -->
+<section class="comparison-section">
+
+    <div class="comparison-heading">
+        <div>
+            <h2>مقارنة الدخل والمصروفات</h2>
+            <p>قارن بين الأموال الداخلة والخارجة خلال الشهر</p>
+        </div>
+    </div>
+
+    <div class="comparison-chart">
+
+        <div class="comparison-bar-group">
+
+            <div class="bar-value" id="comparisonIncomeValue">
+                0 ج.م
+            </div>
+
+            <div class="bar-track">
+                <div class="bar-fill income-bar" id="incomeBar"></div>
+            </div>
+
+            <span>الدخل</span>
+
+        </div>
+
+        <div class="comparison-bar-group">
+
+            <div class="bar-value" id="comparisonExpenseValue">
+                0 ج.م
+            </div>
+
+            <div class="bar-track">
+                <div class="bar-fill expense-bar" id="expenseBar"></div>
+            </div>
+
+            <span>المصروفات</span>
+
+        </div>
+
+    </div>
+
+    <div class="comparison-result">
+        <div>
+            <span id="comparisonResultLabel">الفائض</span>
+            <strong id="comparisonResultValue">0 ج.م</strong>
+        </div>
+        <small id="expenseRatio">0% من الدخل تم إنفاقه</small>
+    </div>
+
+</section>
+
+<!-- Monthly Budget -->
+<section class="budget-section" id="budgetSection">
+
+    <div class="budget-heading">
+        <div>
+            <h2>الميزانية الشهرية</h2>
+            <p>تابع مصروفاتك والتزم بميزانيتك</p>
+        </div>
+
+        <button id="addBudgetBtn">
+            + إضافة ميزانية
+        </button>
+    </div>
+
+    <div class="budget-summary">
+        <div>
+            <span>إجمالي الميزانيات</span>
+            <strong id="totalBudget">0 ج.م</strong>
+        </div>
+
+        <div>
+            <span>إجمالي المصروفات</span>
+            <strong id="totalBudgetSpent">0 ج.م</strong>
+        </div>
+
+        <div>
+            <span>المتبقي</span>
+            <strong id="totalBudgetRemaining">0 ج.م</strong>
+        </div>
+    </div>
+
+    <div id="budgetList" class="budget-list">
+        <p class="empty-budget">
+            لم تقم بإضافة ميزانيات حتى الآن
+        </p>
+    </div>
+
+</section>
+<!-- Financial Report -->
+<section class="financial-report-section" id="reportSection">
+
+    <div class="report-page-heading">
+        <div>
+            <h2>التقرير المالي</h2>
+            <p>اعرف دخلك ومصروفاتك خلال الفترة المحددة</p>
+        </div>
+    </div>
+
+    <div class="report-filter">
+
+        <label for="reportPeriod">الفترة الزمنية</label>
+
+        <select id="reportPeriod">
+            <option value="7">آخر أسبوع</option>
+            <option value="14">آخر أسبوعين</option>
+            <option value="30">آخر شهر</option>
+        </select>
+
+    </div>
+
+    <div id="financialReportContent">
+
+        <p>سيظهر التقرير هنا</p>
+
+    </div>
+    <!-- Financial Tips -->
+
+<div class="financial-tips-section">
+
+    <div class="financial-tips-heading">
+        <span>💡</span>
+        <div>
+            <h3>ثقافة مالية</h3>
+            <p>معلومة بسيطة تساعدك تدير أموالك بذكاء</p>
+        </div>
+    </div>
+
+    <div class="financial-tip-content">
+
+        <h4>كيف توزّع دخلك بذكاء؟</h4>
+
+        <p>
+            حاول تقسيم دخلك الشهري بطريقة متوازنة
+            حتى تتمكن من تغطية احتياجاتك والادخار للمستقبل.
+        </p>
+
+        <ul>
+            <li><strong>50–60%:</strong> الاحتياجات الأساسية مثل الإيجار والفواتير والطعام.</li>
+
+            <li><strong>10%:</strong> الرفاهيات والترفيه والمشتريات غير الضرورية.</li>
+
+            <li><strong>20%:</strong> صندوق الطوارئ للمواقف غير المتوقعة.</li>
+
+            <li><strong>10–20%:</strong> الادخار والاستثمار حسب أهدافك.</li>
+        </ul>
+
+        <small>
+            هذه النسب استرشادية، ويمكنك تعديلها حسب دخلك والتزاماتك.
+        </small>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- Transactions -->
+<section class="transactions-section" id="transactionsSection">
+
+    <div class="section-heading">
+        <div>
+            <h2>آخر المعاملات</h2>
+            <p>تابع أحدث عملياتك المالية</p>
+        </div>
+
+        <button class="add-button" id="addTransaction">
+            + إضافة معاملة
+        </button>
+    </div>
+
+    <div id="transactionsList">
+
+        <div class="empty-state" id="emptyState">
+            <div class="empty-icon">📊</div>
+            <h3>لسه مفيش معاملات</h3>
+            <p>ابدأ بإضافة أول دخل أو مصروف ليك</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Add Transaction Modal -->
+<div class="modal-overlay" id="transactionModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>إضافة معاملة جديدة</h2>
+
+            <button class="close-modal" id="closeModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="transactionForm">
+
+            <label>نوع المعاملة</label>
+
+            <div class="type-buttons">
+
+                <button type="button"
+                    class="type-btn active income-btn"
+                    data-type="income">
+                    دخل
+                </button>
+
+                <button type="button"
+                    class="type-btn expense-btn"
+                    data-type="expense">
+                    مصروف
+                </button>
+
+            </div>
+
+            <input type="hidden" id="transactionType" value="income">
+
+            <label for="amount">المبلغ بالجنيه</label>
+            <input
+                type="number"
+                id="amount"
+                placeholder="مثلاً 500"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label for="category">التصنيف</label>
+            <select id="category" required>
+                <option value="">اختر التصنيف</option>
+            </select>
+
+            <label for="description">وصف العملية</label>
+            <input
+                type="text"
+                id="description"
+                placeholder="مثلاً: مرتب الشهر أو فاتورة كهرباء"
+                maxlength="100"
+            >
+
+            <label for="transactionDate">التاريخ</label>
+            <input
+                type="date"
+                id="transactionDate"
+                required
+            >
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelModal">
+                    إلغاء
+                </button>
+
+                <button type="submit" class="save-btn">
+                    حفظ المعاملة
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+        </main>
+
+    </div>
+
+<!-- Savings Modal -->
+<div class="modal-overlay" id="savingsModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>تسجيل المدخرات</h2>
+            <button type="button" id="closeSavingsModal" class="close-modal">
+                &times;
+            </button>
+        </div>
+
+        <p class="savings-description">
+            سجّل إجمالي المبلغ الذي قمت بادخاره خلال هذا الشهر.
+        </p>
+
+        <form id="savingsForm">
+
+            <div class="form-group">
+                <label for="savingsAmount">مبلغ المدخرات (ج.م)</label>
+                <input
+                    type="number"
+                    id="savingsAmount"
+                    min="0"
+                    step="0.01"
+                    placeholder="مثال: 2000"
+                    required
+                >
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="cancelSavingsModal">
+                    إلغاء
+                </button>
+
+                <button type="submit" class="submit-btn">
+                    حفظ المدخرات
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Budget Modal -->
+
+<!-- Budget Modal -->
+<div class="modal-overlay" id="budgetModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2>إضافة ميزانية</h2>
+
+            <button
+                type="button"
+                id="closeBudgetModal"
+                class="close-modal">
+                &times;
+            </button>
+        </div>
+
+        <form id="budgetForm">
+
+            <label for="budgetCategory">التصنيف</label>
+
+            <select id="budgetCategory" required>
+                <option value="">اختر التصنيف</option>
+            </select>
+
+            <label for="budgetAmount">قيمة الميزانية (ج.م)</label>
+
+            <input
+                type="number"
+                id="budgetAmount"
+                placeholder="مثال: 3000"
+                min="1"
+                step="0.01"
+                required
+            >
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    id="cancelBudgetModal"
+                    class="cancel-btn">
+                    إلغاء
+                </button>
+
+                <button type="submit" class="save-btn">
+                    حفظ الميزانية
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
