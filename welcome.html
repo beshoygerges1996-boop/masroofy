@@ -182,6 +182,17 @@
 
         deferredPrompt = null;
     });
+    if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .then(() => {
+                console.log("Masroofy is ready for installation");
+            })
+            .catch((error) => {
+                console.error("Service Worker error:", error);
+            });
+    });
+}
 </script>
 </body>
 </html>
