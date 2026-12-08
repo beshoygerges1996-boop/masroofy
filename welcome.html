@@ -157,6 +157,31 @@
     <footer>
         <p>© 2026 مصروفي - جميع الحقوق محفوظة</p>
     </footer>
+<script>
+    let deferredPrompt;
 
+    const installButton = document.getElementById("installButton");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+
+        installButton.style.display = "inline-flex";
+        installButton.textContent = "حمّل مصروفي الآن";
+    });
+
+    installButton.addEventListener("click", async () => {
+        if (!deferredPrompt) {
+            alert("لتثبيت مصروفي، افتح الرابط في Chrome واضغط على القائمة ثم تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.");
+            return;
+        }
+
+        deferredPrompt.prompt();
+
+        await deferredPrompt.userChoice;
+
+        deferredPrompt = null;
+    });
+</script>
 </body>
 </html>
